@@ -1,36 +1,27 @@
 import { Component } from "react"
 import { bindActionCreators } from "../redux"
 import actionCreators from "../store/actionCreators/counterAction1"
-import store from "../store";
-const { add, minus } = bindActionCreators(actionCreators, store.dispatch);
-interface AppState {
+import { connect } from "../react-redux";
+
+interface Props {
     number: number;
+    add: (n: number) => void;
+    minus: (n: number) => void;
+    dispatch?: (action: { type: string }) => void;
 }
-class Counter1 extends Component<{}, AppState> {
-    subscribe: any;
-    unsubscribe: any;
-    constructor(props: any) {
-        super(props);
-        this.state = store.getState().counter1;
-    }
-    componentDidMount() {
-        this.unsubscribe = store.subscribe(() => {
-            this.setState({
-                number: store.getState().counter1.number
-            });
-        });
-    }
-    componentWillUnmount() {
-        this.unsubscribe();
-    }
+
+class Counter1 extends Component<Props> {
     render() {
         return (
             <div>
-                <p>{this.state.number}</p>
-                <button onClick={() => add(5)}>+</button>
-                <button onClick={() => minus(1)}>-</button>
+                <p>{this.props.number}</p>
+                <button onClick={() => this.props.add(5)}>+</button>
+                <button onClick={() => this.props.minus(1)}>-</button>
+                <button onClick={() => this.props.dispatch?.({ type: 'MINUS1' })}>-</button>
             </div>
         )
     }
 }
-export default Counter1;
+const mapStateToProps = (state: { counter1: any; }) => state.counter1;
+const mapDispatchToProps = (dispatch: any) => bindActionCreators(actionCreators, dispatch);
+export default connect(mapStateToProps, mapDispatchToProps)(Counter1);

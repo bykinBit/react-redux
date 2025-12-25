@@ -1,3 +1,3 @@
-import Provider from "./Provider";
-import { connect } from "./connect";
+import Provider from "./Provider.tsx";
+import connect from "./connect.tsx";
 export { Provider, connect };
