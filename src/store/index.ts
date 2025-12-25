@@ -1,9 +1,11 @@
 import { applyMiddleware, createStore } from "../redux";
 import delay from "./middlewares/delay";
 import logger from "./middlewares/logger";
+import thunk from "./middlewares/redux-thunk";
+import promise from "./middlewares/redux-promise";
 import combineReducer from "./reducers";
 // const store = createStore(combineReducer);
-// const store = applyMiddleware(logger)(createStore)(combineReducer);
+const store = applyMiddleware(promise, thunk, logger)(createStore)(combineReducer);
 // const store = createStore(combineReducer, applyMiddleware(logger));
-const store = createStore(combineReducer, applyMiddleware(delay));
+// const store = createStore(combineReducer, applyMiddleware(delay));
 export default store;

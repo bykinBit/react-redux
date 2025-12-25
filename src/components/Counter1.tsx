@@ -8,6 +8,9 @@ interface Props {
     add: (n: number) => void;
     minus: (n: number) => void;
     dispatch?: (action: { type: string }) => void;
+    thunkAdd: (n: number) => void;
+    promiseAdd: (n: number) => void;
+    promise2Add: (n: number) => void;
 }
 
 class Counter1 extends Component<Props> {
@@ -18,6 +21,9 @@ class Counter1 extends Component<Props> {
                 <button onClick={() => this.props.add(5)}>+</button>
                 <button onClick={() => this.props.minus(1)}>-</button>
                 <button onClick={() => this.props.dispatch?.({ type: 'MINUS1' })}>-</button>
+                <button onClick={() => this.props.thunkAdd(5)}>thunkAdd</button>
+                <button onClick={() => this.props.promiseAdd(3)}>promiseAdd</button>
+                <button onClick={() => this.props.promise2Add(6)}>promise2Add</button>
             </div>
         )
     }
